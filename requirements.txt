@@ -1,0 +1,9 @@
+flask
+python-dotenv
+google-genai
+pypdf
+python-docx
+pytesseract
+pillow
+requests
+beautifulsoup4

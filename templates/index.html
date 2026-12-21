@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternShield | AI Internship Verification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="/" class="logo">Intern<span>Shield</span></a>
+        <div class="nav-links">
+            <a href="#analyze">Verify Internship</a>
+            <a href="#features">Features</a>
+            <a href="{{ url_for('community') }}">Community</a>
+        </div>
+        <a href="#analyze" class="nav-btn">Get Started</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="hero-content">
+        <div class="hero-tag">AI POWERED INTERNSHIP SECURITY</div>
+        <h1>Build Your Career.<br>
+            <span>Verify Before You Trust.</span>
+        </h1>
+        <p>
+            Analyze internship opportunities with AI.
+            Identify warning signs, understand skill value
+            and make informed career decisions.
+        </p>
+        <div class="hero-actions">
+            <a href="#analyze" class="primary-btn">Start Verification →</a>
+            <a href="{{ url_for('community') }}" class="secondary-btn">Explore Community</a>
+        </div>
+        <div class="hero-stats">
+            <div><strong>AI</strong><small>Powered Analysis</small></div>
+            <div><strong>12+</strong><small>Evaluation Areas</small></div>
+            <div><strong>24/7</strong><small>Available Platform</small></div>
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="ai-panel">
+            <div class="panel-top">
+                <span>INTERNSHIELD AI</span>
+                <span class="live-dot">● LIVE</span>
+            </div>
+            <div class="ai-orbit">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="ai-core">AI</div>
+                <div class="scan-line"></div>
+            </div>
+            <div class="panel-status">
+                <span class="status-dot"></span>
+                AI ENGINE READY
+            </div>
+            <div class="panel-bottom">
+                <span>AUTHENTICITY</span>
+                <span>SKILL VALUE</span>
+                <span>RISK ANALYSIS</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="analyze-section" id="analyze">
+    <div class="section-heading">
+        <span class="section-label">SMART VERIFICATION</span>
+        <h2>Analyze Your Internship</h2>
+        <p>Upload internship details or enter the opportunity information.</p>
+    </div>
+
+    <div class="upload-container">
+        <form action="{{ url_for('analyze') }}" method="POST"
+              enctype="multipart/form-data">
+
+            <label class="upload-box" for="file">
+                <div class="upload-icon">↑</div>
+                <h3>Upload Internship Document</h3>
+                <p>PDF, DOCX, PNG or JPG (Maximum 10 MB)</p>
+                <input type="file" name="file" id="file"
+                       accept=".pdf,.docx,.png,.jpg,.jpeg">
+                <span id="file-name">Choose a file</span>
+            </label>
+
+            <div class="input-divider"><span>OR</span></div>
+
+            <div class="form-group">
+                <label>Internship Website URL</label>
+                <input type="url" name="url"
+                       placeholder="https://company.com/internship">
+            </div>
+
+            <div class="input-divider"><span>OR</span></div>
+
+            <div class="form-group">
+                <label>Paste Internship Details</label>
+                <textarea name="description" rows="6"
+                    placeholder="Enter company name, internship role, stipend, fees, training details and other information..."></textarea>
+            </div>
+
+            <button type="submit" class="analyze-btn">
+                ✦ Analyze with InternShield AI
+            </button>
+        </form>
+    </div>
+</section>
+
+<section class="features-section" id="features">
+    <div class="section-heading">
+        <span class="section-label">INTELLIGENT EVALUATION</span>
+        <h2>What Our AI Evaluates</h2>
+    </div>
+
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">◈</div>
+            <h3>Company Authenticity</h3>
+            <p>Review available company and opportunity information.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">₹</div>
+            <h3>Fee Analysis</h3>
+            <p>Identify payment demands and missing fee information.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">⌘</div>
+            <h3>Skill Evaluation</h3>
+            <p>Understand the technical skills and practical training offered.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Risk Detection</h3>
+            <p>Highlight warning signs and questions to ask.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">✧</div>
+            <h3>Career Value</h3>
+            <p>Understand mentorship, certification and learning value.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">◎</div>
+            <h3>AI Report</h3>
+            <p>Get structured results across separate evaluation cards.</p>
+        </div>
+    </div>
+</section>
+
+<section class="community-cta">
+    <span class="section-label">STUDENT COMMUNITY</span>
+    <h2>Share. Learn. Stay Informed.</h2>
+    <p>Share internship experiences and receive AI-powered feedback.</p>
+    <a href="{{ url_for('community') }}" class="primary-btn">
+        Explore Community →
+    </a>
+</section>
+
+<footer class="footer">
+    <a href="/" class="logo">Intern<span>Shield</span></a>
+    <p>AI-Powered Internship Verification & Career Evaluation System</p>
+    <small>AI-generated reports are informational and do not independently verify a company.</small>
+</footer>
+
+</body>
+</html>

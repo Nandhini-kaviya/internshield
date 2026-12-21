@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InternShield Community</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="/" class="logo">Intern<span>Shield</span></a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="{{ url_for('community') }}">Community</a>
+        </div>
+    </div>
+</nav>
+
+<main class="community-page">
+    <div class="section-heading">
+        <span class="section-label">STUDENT NETWORK</span>
+        <h1>Internship Community</h1>
+        <p>Share experiences, learn from others and get AI feedback.</p>
+    </div>
+
+    <div class="upload-container">
+        <h2>Create Your Experience Post</h2>
+
+        <form action="{{ url_for('create_community_post') }}" method="POST">
+
+            <div class="form-group">
+                <label>Your Display Name</label>
+                <input name="author" required maxlength="60"
+                       placeholder="Enter your display name">
+            </div>
+
+            <div class="form-group">
+                <label>Post Title</label>
+                <input name="title" required maxlength="150"
+                       placeholder="Internship experience title">
+            </div>
+
+            <div class="form-group">
+                <label>Company Name</label>
+                <input name="company" maxlength="120"
+                       placeholder="Company name">
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <select name="category">
+                    <option>Internship</option>
+                    <option>Training</option>
+                    <option>Placement</option>
+                    <option>Project</option>
+                    <option>Experience</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Your Experience</label>
+                <textarea name="content" rows="6" required
+                    placeholder="Share your experience, learning, fees, training and feedback..."></textarea>
+            </div>
+
+            <button type="submit" class="analyze-btn">
+                Publish & Get AI Feedback
+            </button>
+        </form>
+    </div>
+
+    <div class="section-heading">
+        <h2>Community Posts</h2>
+    </div>
+
+    <div class="features-grid">
+        {% for post in posts %}
+        <article class="feature-card">
+            <span class="section-label">{{ post['category'] }}</span>
+            <h3>{{ post['title'] }}</h3>
+            <p>By {{ post['author'] }}</p>
+            <p>{{ post['company'] or 'Company not specified' }}</p>
+            <p>{{ post['content'][:180] }}{% if post['content']|length > 180 %}...{% endif %}</p>
+            <p>♥ {{ post['like_count'] }} Likes · {{ post['comment_count'] }} Comments</p>
+            <a class="primary-btn"
+               href="{{ url_for('view_post', post_id=post['id']) }}">
+                View Post →
+            </a>
+        </article>
+        {% else %}
+        <p>No community posts yet. Be the first to share!</p>
+        {% endfor %}
+    </div>
+</main>
+
+</body>
+</html>

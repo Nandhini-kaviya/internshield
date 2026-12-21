@@ -1,0 +1,574 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternShield | AI Analysis Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .report-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 25px;
+            color: #eaf3ff;
+        }
+
+        .report-hero {
+            display: grid;
+            grid-template-columns: 1fr 260px;
+            align-items: center;
+            gap: 25px;
+            padding: 35px;
+            margin-bottom: 35px;
+            border: 1px solid #1c6391;
+            border-radius: 22px;
+            background: radial-gradient(ellipse at 80% 40%, #123d60, #0e1b2e 65%);
+            box-shadow: 0 0 35px #008cff20;
+        }
+
+        .report-hero h1 {
+            color: #35c8ff;
+            font-size: clamp(28px, 4vw, 42px);
+            margin: 12px 0;
+        }
+
+        .report-hero p {
+            color: #a9bad0;
+            line-height: 1.8;
+        }
+
+        .robot-image {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 16px;
+            filter: drop-shadow(0 0 20px #12aaff55);
+        }
+
+        .report-tag {
+            color: #35c8ff;
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .report-section {
+            margin: 40px 0;
+        }
+
+        .report-section-title {
+            font-size: 25px;
+            color: #35c8ff;
+            margin-bottom: 20px;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+            gap: 20px;
+        }
+
+        .report-card {
+            background: #101d32;
+            border: 1px solid #174c72;
+            border-radius: 15px;
+            padding: 23px;
+            box-shadow: 0 0 18px #008cff16;
+            transition: .25s;
+            min-width: 0;
+        }
+
+        .report-card:hover {
+            transform: translateY(-4px);
+            border-color: #35c8ff;
+            box-shadow: 0 0 22px #008cff30;
+        }
+
+        .report-card h3 {
+            color: #35c8ff;
+            margin: 12px 0;
+            font-size: 18px;
+        }
+
+        .report-card p,
+        .report-card li {
+            color: #c7d6e8;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .report-card ul {
+            padding-left: 20px;
+        }
+
+        .section-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            font-size: 25px;
+            background: #087fc022;
+            border: 1px solid #168ecb;
+            border-radius: 12px;
+            box-shadow: 0 0 15px #008cff20;
+        }
+
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 18px;
+        }
+
+        .score-card {
+            background: #101d32;
+            border: 1px solid #174c72;
+            border-radius: 16px;
+            padding: 22px;
+            text-align: center;
+        }
+
+        .score-circle {
+            --score: 0;
+            width: 112px;
+            height: 112px;
+            margin: 15px auto;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background:
+                radial-gradient(circle, #101d32 58%, transparent 60%),
+                conic-gradient(#35c8ff calc(var(--score) * 1%), #263b50 0);
+            box-shadow: 0 0 20px #008cff20;
+        }
+
+        .score-circle strong {
+            font-size: 25px;
+            color: #35c8ff;
+        }
+
+        .score-card h3 {
+            color: #c7d6e8;
+            font-size: 15px;
+        }
+
+        .level {
+            display: inline-block;
+            padding: 6px 12px;
+            border: 1px solid #168ecb;
+            color: #35c8ff;
+            border-radius: 20px;
+            font-size: 12px;
+            margin: 5px 0;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 12px;
+        }
+
+        .skill-tag {
+            padding: 8px 12px;
+            background: #087fc022;
+            border: 1px solid #205a80;
+            border-radius: 8px;
+            color: #aeeaff;
+            font-size: 13px;
+        }
+
+        .workflow {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: stretch;
+            gap: 12px;
+        }
+
+        .workflow-step {
+            flex: 1 1 180px;
+            padding: 20px;
+            border: 1px solid #1c6391;
+            background: #101d32;
+            border-radius: 13px;
+        }
+
+        .workflow-step strong {
+            color: #35c8ff;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .workflow-step p {
+            color: #c7d6e8;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .verdict {
+            border: 1px solid #35c8ff;
+            background: linear-gradient(135deg, #102943, #101d32);
+        }
+
+        .error-box {
+            background: #301722;
+            border: 1px solid #ff637b;
+            padding: 20px;
+            border-radius: 12px;
+            color: #ffb5c0;
+            overflow-wrap: anywhere;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 22px;
+            background: linear-gradient(90deg, #087fc0, #16b9ed);
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .muted {
+            color: #8fa8c0 !important;
+            font-size: 13px;
+        }
+
+        @media(max-width: 700px) {
+            .report-hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .robot-image {
+                margin: auto;
+            }
+
+            .report-container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="report-container">
+
+{% if error %}
+
+    <div class="error-box">
+        <h2>Analysis Failed</h2>
+        <p>{{ error }}</p>
+    </div>
+
+{% elif report %}
+
+    <!-- HERO -->
+    <div class="report-hero">
+        <div>
+            <span class="report-tag">AI-POWERED INTERNSHIP INTELLIGENCE</span>
+            <h1>InternShield AI Report</h1>
+            <p>
+                Internship Verification, Skill Growth
+                and Career Evaluation.
+            </p>
+            <span class="level">AI Analysis Completed</span>
+        </div>
+
+        <img
+            src="{{ url_for('static', filename='internshield-robot.png') }}"
+            class="robot-image"
+            alt="InternShield AI Robot"
+        >
+    </div>
+
+    <!-- COMPANY DETAILS -->
+    <section class="report-section">
+        <h2 class="report-section-title">01. Company Information</h2>
+
+        <div class="report-grid">
+            <div class="report-card">
+                <div class="section-icon">🏢</div>
+                <h3>Company Details</h3>
+                <p><b>Company:</b> {{ report.company_details.company_name }}</p>
+                <p><b>Role:</b> {{ report.company_details.role }}</p>
+                <p><b>Location:</b> {{ report.company_details.location }}</p>
+                <p><b>Website:</b> {{ report.company_details.website|default('Not provided', true) }}</p>
+            </div>
+
+            <div class="report-card">
+                <div class="section-icon">🛡️</div>
+                <h3>Authenticity Analysis</h3>
+                <div class="score">
+                    {{ report.authenticity.score }}/100
+                </div>
+                <p><b>Status:</b> {{ report.authenticity.status }}</p>
+                <p>{{ report.authenticity.reason }}</p>
+                <p class="muted">
+                    AI assessment based on supplied evidence.
+                    Not an official company verification.
+                </p>
+            </div>
+
+            <div class="report-card">
+                <div class="section-icon">🔍</div>
+                <h3>Evidence Found</h3>
+                <ul>
+                    {% for item in report.authenticity.evidence_found|default([], true) %}
+                    <li>{{ item }}</li>
+                    {% else %}
+                    <li>No supporting evidence provided.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="report-card">
+                <div class="section-icon">⚠️</div>
+                <h3>Missing Evidence</h3>
+                <ul>
+                    {% for item in report.authenticity.missing_evidence|default([], true) %}
+                    <li>{{ item }}</li>
+                    {% else %}
+                    <li>No missing evidence identified.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="report-card">
+                <div class="section-icon">💳</div>
+                <h3>Fee Analysis</h3>
+                <p><b>Status:</b> {{ report.fees.status }}</p>
+                <p>{{ report.fees.details }}</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCORE DASHBOARD -->
+    <section class="report-section">
+        <h2 class="report-section-title">02. Performance Score Dashboard</h2>
+
+        {% set scores = report.scores|default({}, true) %}
+
+        {% set score_items = [
+            ('Company Credibility', scores.get('company_credibility', 0)),
+            ('Internship Quality', scores.get('internship_quality', 0)),
+            ('Skill Development', scores.get('skill_development', 0)),
+            ('Practical Experience', scores.get('practical_experience', 0)),
+            ('Career Value', scores.get('career_value', 0))
+        ] %}
+
+        <div class="score-grid">
+            {% for name, value in score_items %}
+            {% set value = value|int %}
+            {% set value = [[value, 0]|max, 100]|min %}
+
+            <div class="score-card">
+                <div class="score-circle" style="--score:{{ value }}">
+                    <strong>{{ value }}</strong>
+                </div>
+                <h3>{{ name }}</h3>
+                <p class="muted">Evidence-based score / 100</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- SKILL GROWTH -->
+    <section class="report-section">
+        <h2 class="report-section-title">03. Skill Growth Analysis</h2>
+
+        {% set growth = report.skill_growth|default({}, true) %}
+
+        <div class="report-grid">
+
+            <div class="report-card">
+                <div class="section-icon">📈</div>
+                <h3>Skill Level</h3>
+                <p>Current Level</p>
+                <span class="level">{{ growth.get('current_level', 'Not specified') }}</span>
+                <p>Target Level</p>
+                <span class="level">{{ growth.get('target_level', 'Not specified') }}</span>
+            </div>
+
+            <div class="report-card">
+                <div class="section-icon">💻</div>
+                <h3>Technical Skills</h3>
+                <div class="skill-list">
+                    {% for item in growth.get('technical_skills', report.skills|default([], true)) %}
+                    <span class="skill-tag">{{ item }}</span>
+                    {% else %}
+                    <span class="skill-tag">Not specified</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="report-card">
+                <div class="section-icon">⚙️</div>
+                <h3>Tools & Technologies</h3>
+                <div class="skill-list">
+                    {% for item in growth.get('tools_and_technologies', []) %}
+                    <span class="skill-tag">{{ item }}</span>
+                    {% else %}
+                    <span class="skill-tag">Not specified</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="report-card">
+                <div class="section-icon">🗣️</div>
+                <h3>Soft Skills</h3>
+                <ul>
+                    {% for item in growth.get('soft_skills', []) %}
+                    <li>{{ item }}</li>
+                    {% else %}
+                    <li>Not specified</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="report-card">
+                <div class="section-icon">🎯</div>
+                <h3>Skills to Improve</h3>
+                <ul>
+                    {% for item in growth.get('skills_to_develop', []) %}
+                    <li>{{ item }}</li>
+                    {% else %}
+                    <li>Not specified</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="report-card">
+                <div class="section-icon">🏆</div>
+                <h3>Learning Outcomes</h3>
+                <ul>
+                    {% for item in growth.get('learning_outcomes', []) %}
+                    <li>{{ item }}</li>
+                    {% else %}
+                    <li>Not specified</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- INTERNSHIP EXPERIENCE -->
+    <section class="report-section">
+        <h2 class="report-section-title">04. Internship Experience</h2>
+
+        <div class="report-grid">
+
+            <div class="report-card">
+                <div class="section-icon">🧑‍💻</div>
+                <h3>Practical Training</h3>
+                <p>{{ report.practical_training }}</p>
+            </div>
+
+            <div class="report-card">
+                <div class="section-icon">👨‍🏫</div>
+                <h3>Mentorship</h3>
+                <p>{{ report.mentorship }}</p>
+            </div>
+
+            <div class="report-card">
+                <div class="section-icon">📜</div>
+                <h3>Certification</h3>
+                <p>{{ report.certification }}</p>
+            </div>
+
+            <div class="report-card">
+                <div class="section-icon">🚀</div>
+                <h3>Career Value</h3>
+                <p>{{ report.career_value }}</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- WORKFLOW -->
+    <section class="report-section">
+        <h2 class="report-section-title">05. Internship Workflow</h2>
+
+        <div class="workflow">
+            {% for item in report.workflow|default([], true) %}
+            <div class="workflow-step">
+                <strong>STEP {{ item.step }} · {{ item.title }}</strong>
+                <p>{{ item.description }}</p>
+            </div>
+            {% else %}
+            <div class="workflow-step">
+                <strong>Workflow not available</strong>
+                <p>No workflow information was generated.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- STRENGTHS AND WARNINGS -->
+    <section class="report-section">
+        <h2 class="report-section-title">06. Strengths & Risk Indicators</h2>
+
+        <div class="report-grid">
+
+            <div class="report-card">
+                <div class="section-icon">✅</div>
+                <h3>Strengths</h3>
+                <ul>
+                    {% for item in report.strengths %}
+                    <li>{{ item }}</li>
+                    {% else %}
+                    <li>No strengths identified.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="report-card">
+                <div class="section-icon">🚨</div>
+                <h3>Warning Signs</h3>
+                <ul>
+                    {% for item in report.warning_signs %}
+                    <li>{{ item }}</li>
+                    {% else %}
+                    <li>No warning signs identified from supplied information.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="report-card">
+                <div class="section-icon">❓</div>
+                <h3>Questions to Ask</h3>
+                <ul>
+                    {% for item in report.questions_to_ask %}
+                    <li>{{ item }}</li>
+                    {% else %}
+                    <li>No questions available.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FINAL VERDICT -->
+    <section class="report-section">
+        <div class="report-card verdict">
+            <div class="section-icon">🔐</div>
+            <h2 class="report-section-title">07. Final AI Verdict</h2>
+            <h3>{{ report.final_verdict.status }}</h3>
+            <p>{{ report.final_verdict.summary }}</p>
+            <p class="muted">
+                This is an AI-assisted assessment, not a guarantee
+                of company authenticity or internship quality.
+            </p>
+        </div>
+    </section>
+
+{% endif %}
+
+<a href="{{ url_for('home') }}" class="back-btn">← Back to Home</a>
+
+</div>
+
+</body>
+</html>
