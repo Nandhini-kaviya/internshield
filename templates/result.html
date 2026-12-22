@@ -5,7 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>InternShield | AI Analysis Report</title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
     <style>
         .report-container {
             max-width: 1200px;
@@ -106,11 +109,17 @@
             height: 48px;
             display: grid;
             place-items: center;
-            font-size: 25px;
             background: #087fc022;
             border: 1px solid #168ecb;
             border-radius: 12px;
             box-shadow: 0 0 15px #008cff20;
+        }
+
+        .section-icon svg {
+            width: 25px;
+            height: 25px;
+            color: #35c8ff;
+            stroke-width: 2;
         }
 
         .score-grid {
@@ -219,13 +228,20 @@
         }
 
         .back-btn {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             margin-top: 30px;
             padding: 12px 22px;
             background: linear-gradient(90deg, #087fc0, #16b9ed);
             color: white;
             border-radius: 8px;
             text-decoration: none;
+        }
+
+        .back-btn svg {
+            width: 18px;
+            height: 18px;
         }
 
         .muted {
@@ -287,8 +303,11 @@
         <h2 class="report-section-title">01. Company Information</h2>
 
         <div class="report-grid">
+
             <div class="report-card">
-                <div class="section-icon">🏢</div>
+                <div class="section-icon">
+                    <i data-lucide="building-2"></i>
+                </div>
                 <h3>Company Details</h3>
                 <p><b>Company:</b> {{ report.company_details.company_name }}</p>
                 <p><b>Role:</b> {{ report.company_details.role }}</p>
@@ -297,7 +316,9 @@
             </div>
 
             <div class="report-card">
-                <div class="section-icon">🛡️</div>
+                <div class="section-icon">
+                    <i data-lucide="shield-check"></i>
+                </div>
                 <h3>Authenticity Analysis</h3>
                 <div class="score">
                     {{ report.authenticity.score }}/100
@@ -311,7 +332,9 @@
             </div>
 
             <div class="report-card">
-                <div class="section-icon">🔍</div>
+                <div class="section-icon">
+                    <i data-lucide="search"></i>
+                </div>
                 <h3>Evidence Found</h3>
                 <ul>
                     {% for item in report.authenticity.evidence_found|default([], true) %}
@@ -323,7 +346,9 @@
             </div>
 
             <div class="report-card">
-                <div class="section-icon">⚠️</div>
+                <div class="section-icon">
+                    <i data-lucide="alert-triangle"></i>
+                </div>
                 <h3>Missing Evidence</h3>
                 <ul>
                     {% for item in report.authenticity.missing_evidence|default([], true) %}
@@ -335,11 +360,14 @@
             </div>
 
             <div class="report-card">
-                <div class="section-icon">💳</div>
+                <div class="section-icon">
+                    <i data-lucide="wallet"></i>
+                </div>
                 <h3>Fee Analysis</h3>
                 <p><b>Status:</b> {{ report.fees.status }}</p>
                 <p>{{ report.fees.details }}</p>
             </div>
+
         </div>
     </section>
 
@@ -363,7 +391,7 @@
             {% set value = [[value, 0]|max, 100]|min %}
 
             <div class="score-card">
-                <div class="score-circle" style="--score:{{ value }}">
+                <div class="score-circle" data-score="{{ value }}">
                     <strong>{{ value }}</strong>
                 </div>
                 <h3>{{ name }}</h3>
@@ -382,7 +410,9 @@
         <div class="report-grid">
 
             <div class="report-card">
-                <div class="section-icon">📈</div>
+                <div class="section-icon">
+                    <i data-lucide="chart-no-axes-combined"></i>
+                </div>
                 <h3>Skill Level</h3>
                 <p>Current Level</p>
                 <span class="level">{{ growth.get('current_level', 'Not specified') }}</span>
@@ -391,7 +421,9 @@
             </div>
 
             <div class="report-card">
-                <div class="section-icon">💻</div>
+                <div class="section-icon">
+                    <i data-lucide="code"></i>
+                </div>
                 <h3>Technical Skills</h3>
                 <div class="skill-list">
                     {% for item in growth.get('technical_skills', report.skills|default([], true)) %}
@@ -403,7 +435,9 @@
             </div>
 
             <div class="report-card">
-                <div class="section-icon">⚙️</div>
+                <div class="section-icon">
+                    <i data-lucide="settings"></i>
+                </div>
                 <h3>Tools & Technologies</h3>
                 <div class="skill-list">
                     {% for item in growth.get('tools_and_technologies', []) %}
@@ -415,7 +449,9 @@
             </div>
 
             <div class="report-card">
-                <div class="section-icon">🗣️</div>
+                <div class="section-icon">
+                    <i data-lucide="messages-square"></i>
+                </div>
                 <h3>Soft Skills</h3>
                 <ul>
                     {% for item in growth.get('soft_skills', []) %}
@@ -427,7 +463,9 @@
             </div>
 
             <div class="report-card">
-                <div class="section-icon">🎯</div>
+                <div class="section-icon">
+                    <i data-lucide="target"></i>
+                </div>
                 <h3>Skills to Improve</h3>
                 <ul>
                     {% for item in growth.get('skills_to_develop', []) %}
@@ -439,7 +477,9 @@
             </div>
 
             <div class="report-card">
-                <div class="section-icon">🏆</div>
+                <div class="section-icon">
+                    <i data-lucide="award"></i>
+                </div>
                 <h3>Learning Outcomes</h3>
                 <ul>
                     {% for item in growth.get('learning_outcomes', []) %}
@@ -460,25 +500,33 @@
         <div class="report-grid">
 
             <div class="report-card">
-                <div class="section-icon">🧑‍💻</div>
+                <div class="section-icon">
+                    <i data-lucide="laptop"></i>
+                </div>
                 <h3>Practical Training</h3>
                 <p>{{ report.practical_training }}</p>
             </div>
 
             <div class="report-card">
-                <div class="section-icon">👨‍🏫</div>
+                <div class="section-icon">
+                    <i data-lucide="users"></i>
+                </div>
                 <h3>Mentorship</h3>
                 <p>{{ report.mentorship }}</p>
             </div>
 
             <div class="report-card">
-                <div class="section-icon">📜</div>
+                <div class="section-icon">
+                    <i data-lucide="file-text"></i>
+                </div>
                 <h3>Certification</h3>
                 <p>{{ report.certification }}</p>
             </div>
 
             <div class="report-card">
-                <div class="section-icon">🚀</div>
+                <div class="section-icon">
+                    <i data-lucide="rocket"></i>
+                </div>
                 <h3>Career Value</h3>
                 <p>{{ report.career_value }}</p>
             </div>
@@ -512,7 +560,9 @@
         <div class="report-grid">
 
             <div class="report-card">
-                <div class="section-icon">✅</div>
+                <div class="section-icon">
+                    <i data-lucide="circle-check"></i>
+                </div>
                 <h3>Strengths</h3>
                 <ul>
                     {% for item in report.strengths %}
@@ -524,7 +574,9 @@
             </div>
 
             <div class="report-card">
-                <div class="section-icon">🚨</div>
+                <div class="section-icon">
+                    <i data-lucide="siren"></i>
+                </div>
                 <h3>Warning Signs</h3>
                 <ul>
                     {% for item in report.warning_signs %}
@@ -536,7 +588,9 @@
             </div>
 
             <div class="report-card">
-                <div class="section-icon">❓</div>
+                <div class="section-icon">
+                    <i data-lucide="circle-help"></i>
+                </div>
                 <h3>Questions to Ask</h3>
                 <ul>
                     {% for item in report.questions_to_ask %}
@@ -553,10 +607,14 @@
     <!-- FINAL VERDICT -->
     <section class="report-section">
         <div class="report-card verdict">
-            <div class="section-icon">🔐</div>
+            <div class="section-icon">
+                <i data-lucide="lock-keyhole"></i>
+            </div>
+
             <h2 class="report-section-title">07. Final AI Verdict</h2>
             <h3>{{ report.final_verdict.status }}</h3>
             <p>{{ report.final_verdict.summary }}</p>
+
             <p class="muted">
                 This is an AI-assisted assessment, not a guarantee
                 of company authenticity or internship quality.
@@ -566,9 +624,31 @@
 
 {% endif %}
 
-<a href="{{ url_for('home') }}" class="back-btn">← Back to Home</a>
+<a href="{{ url_for('home') }}" class="back-btn">
+    <i data-lucide="arrow-left"></i>
+    Back to Home
+</a>
 
 </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    document.querySelectorAll(".score-circle").forEach(function (circle) {
+        const score = Number(circle.dataset.score) || 0;
+
+        circle.style.setProperty(
+            "--score",
+            Math.min(100, Math.max(0, score))
+        );
+    });
+
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+
+});
+</script>
 
 </body>
 </html>

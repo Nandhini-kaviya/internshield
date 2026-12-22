@@ -5,20 +5,79 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{ post['title'] }} | InternShield</title>
+
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="https://unpkg.com/lucide@latest"></script>
+
 <style>
-.post-content { max-width:900px; margin:50px auto; padding:20px; }
-.ai-feedback-card { background:#101d32; border:1px solid #174c72; padding:20px; border-radius:14px; margin:15px 0; }
-.ai-feedback-card h3 { color:#35c8ff; }
-.ai-feedback-card p, .ai-feedback-card li { color:#d2deed; line-height:1.7; }
-.comment-item { padding:15px; border-bottom:1px solid #23415e; }
+.post-content {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.ai-feedback-card {
+    background: #101d32;
+    border: 1px solid #174c72;
+    padding: 20px;
+    border-radius: 14px;
+    margin: 15px 0;
+}
+
+.ai-feedback-card h3 {
+    color: #35c8ff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ai-feedback-card p,
+.ai-feedback-card li {
+    color: #d2deed;
+    line-height: 1.7;
+}
+
+.comment-item {
+    padding: 15px;
+    border-bottom: 1px solid #23415e;
+}
+
+.post-icon {
+    width: 21px;
+    height: 21px;
+    color: #35c8ff;
+    vertical-align: middle;
+    flex-shrink: 0;
+}
+
+.post-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.post-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #d2deed;
+    margin: 12px 0;
+}
+
+.post-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
 </style>
 </head>
+
 <body>
 
 <nav class="navbar">
     <div class="nav-container">
         <a href="/" class="logo">Intern<span>Shield</span></a>
+
         <div class="nav-links">
             <a href="{{ url_for('community') }}">Community</a>
             <a href="/">Home</a>
@@ -29,25 +88,45 @@
 <main class="post-content">
 
     <span class="section-label">{{ post['category'] }}</span>
+
     <h1>{{ post['title'] }}</h1>
 
-    <p>Posted by {{ post['author'] }}</p>
-    <p>Company: {{ post['company'] or 'Not provided' }}</p>
+    <p class="post-meta">
+        <i data-lucide="user-round" class="post-icon"></i>
+        Posted by {{ post['author'] }}
+    </p>
+
+    <p class="post-meta">
+        <i data-lucide="building-2" class="post-icon"></i>
+        Company: {{ post['company'] or 'Not provided' }}
+    </p>
 
     <div class="ai-feedback-card">
-        <h3>Student Experience</h3>
+        <h3>
+            <i data-lucide="graduation-cap" class="post-icon"></i>
+            Student Experience
+        </h3>
         <p>{{ post['content'] }}</p>
     </div>
 
-    <h2>InternShield AI Feedback</h2>
+    <h2 class="post-heading">
+        <i data-lucide="shield-check" class="post-icon"></i>
+        InternShield AI Feedback
+    </h2>
 
     <div class="ai-feedback-card">
-        <h3>AI Summary</h3>
+        <h3>
+            <i data-lucide="file-text" class="post-icon"></i>
+            AI Summary
+        </h3>
         <p>{{ feedback.get('summary', 'Not available') }}</p>
     </div>
 
     <div class="ai-feedback-card">
-        <h3>Strengths</h3>
+        <h3>
+            <i data-lucide="check-circle" class="post-icon"></i>
+            Strengths
+        </h3>
         <ul>
         {% for item in feedback.get('strengths', []) %}
             <li>{{ item }}</li>
@@ -58,7 +137,10 @@
     </div>
 
     <div class="ai-feedback-card">
-        <h3>Suggestions</h3>
+        <h3>
+            <i data-lucide="lightbulb" class="post-icon"></i>
+            Suggestions
+        </h3>
         <ul>
         {% for item in feedback.get('suggestions', []) %}
             <li>{{ item }}</li>
@@ -69,7 +151,10 @@
     </div>
 
     <div class="ai-feedback-card">
-        <h3>Missing Details</h3>
+        <h3>
+            <i data-lucide="alert-circle" class="post-icon"></i>
+            Missing Details
+        </h3>
         <ul>
         {% for item in feedback.get('missing_details', []) %}
             <li>{{ item }}</li>
@@ -80,41 +165,91 @@
     </div>
 
     <div class="ai-feedback-card">
-        <h3>Safety Note</h3>
+        <h3>
+            <i data-lucide="shield-alert" class="post-icon"></i>
+            Safety Note
+        </h3>
         <p>{{ feedback.get('safety_note', 'Always verify independently.') }}</p>
     </div>
 
-    <h2>Like this post</h2>
+    <h2 class="post-heading">
+        <i data-lucide="thumbs-up" class="post-icon"></i>
+        Like this post
+    </h2>
+
     <form action="{{ url_for('like', post_id=post['id']) }}" method="POST">
+
         <input name="user_name" required maxlength="60"
                placeholder="Your display name">
-        <button class="primary-btn" type="submit">♥ Like / Unlike</button>
+
+        <button class="primary-btn" type="submit">
+            <i data-lucide="heart" class="post-icon"></i>
+            Like / Unlike
+        </button>
+
     </form>
 
-    <h2>Comments</h2>
+    <h2 class="post-heading">
+        <i data-lucide="messages-square" class="post-icon"></i>
+        Comments
+    </h2>
 
     {% for comment in comments %}
     <div class="comment-item">
-        <strong>{{ comment['author'] }}</strong>
+
+        <strong>
+            <i data-lucide="user-round" class="post-icon"></i>
+            {{ comment['author'] }}
+        </strong>
+
         <p>{{ comment['content'] }}</p>
-        <small>{{ comment['created_at'] }}</small>
+
+        <small>
+            <i data-lucide="clock" class="post-icon"></i>
+            {{ comment['created_at'] }}
+        </small>
+
     </div>
     {% else %}
     <p>No comments yet.</p>
     {% endfor %}
 
-    <h3>Add a Comment</h3>
+    <h3 class="post-heading">
+        <i data-lucide="message-square" class="post-icon"></i>
+        Add a Comment
+    </h3>
 
     <form action="{{ url_for('comment', post_id=post['id']) }}" method="POST">
+
         <input name="author" required maxlength="60"
                placeholder="Your display name">
+
         <textarea name="content" required maxlength="2000"
                   placeholder="Write your comment..."></textarea>
-        <button class="analyze-btn" type="submit">Post Comment</button>
+
+        <button class="analyze-btn" type="submit">
+            <i data-lucide="send" class="post-icon"></i>
+            Post Comment
+        </button>
+
     </form>
 
-    <p><a href="{{ url_for('community') }}">← Back to Community</a></p>
+    <p>
+        <a href="{{ url_for('community') }}" class="post-back">
+            <i data-lucide="arrow-left" class="post-icon"></i>
+            Back to Community
+        </a>
+    </p>
 
 </main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+});
+</script>
+
 </body>
 </html>
